@@ -160,7 +160,9 @@ fn encode_point(x: Elem<T>, y: Elem<T>, z: Elem<T>, _cpu_features: cpu::Features
 #[inline(always)]
 pub(super) fn has_fe25519_adx(cpu: cpu::Features) -> bool {
     cfg_if::cfg_if! {
-        if #[cfg(all(target_arch = "x86_64", not(target_os = "windows")))] {
+        // This assembly keeps data below the stack pointer, where interrupts
+        // of FluxOS write.
+        if #[cfg(all(target_arch = "x86_64", not(any(target_os = "fluxos", target_os = "windows"))))] {
             use cpu::{intel::{Adx, Bmi1, Bmi2}, GetFeature as _};
             matches!(cpu.get_feature(), Some((Adx { .. }, Bmi1 { .. }, Bmi2 { .. })))
         } else {
