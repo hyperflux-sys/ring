@@ -244,6 +244,7 @@ impl AsmTarget {
 const LINUX_ABI: &[&str] = &[
     "android",
     "dragonfly",
+    "fluxos",
     "freebsd",
     "fuchsia",
     "haiku",
